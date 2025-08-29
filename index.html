@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simply Recipes</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header role="banner" class="app-header">
+    <h1 class="app-title">Simply Recipes</h1>
+    <nav aria-label="Primary">
+      <a class="nav-link" href="favorites.html" aria-label="Go to Favorites">Favorites ♥</a>
+    </nav>
+  </header>
+
+  <main id="main" role="main" tabindex="-1" aria-describedby="status">
+
+    <div class="toolbar" role="group" aria-label="Search by meal name">
+      <label class="sr-only" for="q">Search meal by name</label>
+      <input id="q" type="search" placeholder="Search meal by name (e.g. Arrabiata, Chicken)" autocomplete="off" />
+      <button id="btn" class="searchBtn">Search</button>
+      <button id="clear" class="ghost">Clear</button>
+      <button id="btnRandom" title="Surprise me!">Random Meal</button>
+    </div>
+
+ 
+    <div class="toolbar inline-controls" role="group" aria-label="Live search">
+      <label class="switch" for="liveToggle">
+        <input id="liveToggle" type="checkbox" checked class="checkbox" />
+        <span class="LiveSearch">Live Search </span>
+      </label>
+
+    </div>
+
+    <div class="toolbar" role="group" aria-label="Filters">
+      <label class="sr-only" for="category">Category</label>
+      <select id="category" aria-label="Category filter">
+        <option value="">Category: All</option>
+      </select>
+
+      <label class="sr-only" for="area">Area</label>
+      <select id="area" aria-label="Area filter">
+        <option value="">Area: All</option>
+      </select>
+    </div>
+
+ 
+    <div class="toolbar" role="group" aria-label="Ingredient filter">
+      <label class="sr-only" for="ingredient">Ingredient</label>
+      <input id="ingredient" list="ingredientsList" placeholder="Filter by ingredient (e.g. chicken-breast, garlic)" />
+      <datalist id="ingredientsList" aria-label="Ingredients suggestions"></datalist>
+      <button id="btnIngredient">Find by Ingredient</button>
+    </div>
+
+    <div id="status" class="muted" aria-live="polite">
+      Type to search, use filters, or pick a random meal.
+    </div>
+
+ 
+    <section id="results" role="list" aria-label="Meal results"></section>
+
+    
+    <div id="resultsFooter" class="results-footer" hidden>
+      <span id="countText" class="muted" aria-live="polite"></span>
+      <button id="loadMore">Load more</button>
+    </div>
+  </main>
+
+  <footer role="contentinfo" class="visually-muted">
+    <small>Simply Recipes</small>
+  </footer>
+
+  <script src="app_js.js" defer></script>
+</body>
+
+</html>

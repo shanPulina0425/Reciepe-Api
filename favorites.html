@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Favorites • Meals</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+
+  <header role="banner" class="app-header">
+    <h1 class="app-title">Your Favorites</h1>
+    <nav aria-label="Primary">
+      <a class="nav-link" href="index.html">Home</a>
+    </nav>
+  </header>
+
+  <main id="main" role="main" tabindex="-1" aria-describedby="status">
+    <div class="toolbar" role="group" aria-label="Favorites actions">
+      <button id="clearFavs" class="ghost">Clear Favorites</button>
+    </div>
+
+    <div id="status" class="muted" aria-live="polite">Loading favorites…</div>
+
+    <section id="results" role="list" aria-label="Favorite meals"></section>
+
+    <div id="resultsFooter" class="results-footer" hidden>
+      <span id="countText" class="muted" aria-live="polite"></span>
+      <button id="loadMore">Load more</button>
+    </div>
+  </main>
+
+  <footer role="contentinfo" class="visually-muted">
+
+  </footer>
+
+  <script src="favorites_js.js" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Meal • Details</title>
+  <link rel="stylesheet" href="meal.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header role="banner" class="topnav">
+    <a href="index.html" class="back">← Back</a>
+    <a href="favorites.html" class="nav-link">Favorites ♥</a>
+  </header>
+
+  <main id="main" role="main" tabindex="-1" aria-describedby="status">
+    <header class="topbar">
+      <h1 id="title">Meal</h1>
+      <button id="favToggle" class="fav-toggle" aria-pressed="false" title="Add to favorites"
+        aria-label="Toggle favorite">♡</button>
+      <button id="printBtn" class="print-btn" title="Print or Save as PDF">Print</button>
+    </header>
+
+    <div id="status" class="muted" aria-live="polite">Loading…</div>
+
+    <article id="meal" hidden aria-label="Recipe content">
+      <div class="hero-wrap">
+        <img id="hero" alt="" loading="lazy" />
+      </div>
+
+      <section class="meta" aria-label="Recipe meta">
+        <div><strong>Category:</strong> <span id="category">—</span></div>
+        <div><strong>Area:</strong> <span id="area">—</span></div>
+        <div id="tagsWrap" class="tags" hidden>
+          <strong>Tags:</strong> <span id="tags"></span>
+        </div>
+      </section>
+
+      <section class="two-col">
+        <div>
+          <h2>Ingredients</h2>
+          <ul id="ingredients" class="ing-list"></ul>
+        </div>
+        <div>
+          <h2>Instructions</h2>
+          <div id="instructions" class="instructions"></div>
+          <div id="videoWrap" class="video" hidden>
+            <a id="youtube" target="_blank" rel="noopener">
+              <button>
+                Watch on YouTube
+              </button>
+            </a>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer role="contentinfo" class="visually-muted">
+    <small>Data courtesy of TheMealDB</small>
+  </footer>
+
+  <script src="meal_js (1).js" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,320 @@
+@import url('https://fonts.googleapis.com/css2?family=Aclonica&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+html:focus-within {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Aclonica", sans-serif;
+  margin: 0;
+  background: black;
+  color: gold;
+}
+
+.LiveSearch {
+  font-family: impact;
+  padding-left: 1px;
+}
+
+.liveToggle {
+  text-align: center;
+  padding: 12px 16px;
+  background-color: gold;
+  color: #111;
+  border-radius: 8px;
+}
+
+main {
+  max-width: 1100px;
+  margin: 16px auto 32px;
+  padding: 0 16px;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+}
+
+.app-title {
+  font-size: 50px;
+  margin: 0;
+  text-align: center;
+  flex: 1;
+}
+
+.nav-link {
+  text-decoration: none;
+  background: gold;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: #111;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  filter: brightness(0.95);
+  outline: 3px solid #3b82f6;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.muted {
+  color: #555;
+}
+
+.visually-muted {
+  color: #777;
+  text-align: center;
+  padding: 8px 0 20px;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.skip-link:focus {
+  position: static;
+  width: auto;
+  height: auto;
+  background: #111;
+  color: #fff;
+  padding: 8px 12px;
+  margin: 8px;
+  border-radius: 8px;
+}
+
+/* SR-only helper */
+.sr-only {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Focus styles */
+:focus-visible {
+  outline: 3px solid #3b82f6;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* toolbars */
+.toolbar {
+  display: flex;
+  gap: 10px;
+  margin: 12px 0 18px;
+  flex-wrap: wrap;
+}
+
+.toolbar input,
+.toolbar select {
+  flex: 1 1 220px;
+  min-width: 220px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  font-size: 16px;
+  background: #fff;
+  color: #111;
+}
+
+.toolbar button {
+  padding: 12px 16px;
+  border: 0;
+  background-color: gold;
+  color: #111;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.toolbar button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.toolbar .ghost {
+  background: #fff;
+  color: #111;
+  border: 1px solid #ddd;
+}
+
+/* small inline controls row */
+.inline-controls {
+  align-items: center;
+}
+
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.switch input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+}
+
+/* cards/grid */
+#results {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .06);
+  position: relative;
+}
+
+.card[role="button"] {
+  cursor: pointer;
+}
+
+.card:focus-visible {
+  outline: 3px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+.thumb {
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  overflow: hidden;
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.body {
+  padding: 10px;
+}
+
+.title {
+  font-weight: 700;
+  font-size: 0.98rem;
+  line-height: 1.25;
+  color: black;
+}
+
+/* skeleton loader */
+.skeleton-card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .06);
+}
+
+.skel-thumb {
+  aspect-ratio: 1/1;
+  width: 100%;
+  background: linear-gradient(90deg, #eee, #f5f5f5, #eee);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s infinite;
+}
+
+.skel-body {
+  padding: 10px;
+}
+
+.skel-line {
+  height: 14px;
+  margin: 8px 0;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #eee, #f5f5f5, #eee);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s infinite;
+}
+
+.skel-line.short {
+  width: 60%;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 0% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* favorite heart on cards */
+.fav-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(255, 255, 255, .9);
+  border: 1px solid #eee;
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+}
+
+.fav-btn[aria-pressed="true"] {
+  background: #ffe7eb;
+  border-color: #ffb8c4;
+}
+
+.fav-btn .heart {
+  font-weight: 700;
+}
+
+/* empty state */
+.empty {
+  text-align: center;
+  padding: 26px 10px;
+  color: #666;
+}
+
+/* results footer / pagination */
+.results-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+  margin: 18px 0 32px;
+}
+
+.results-footer button {
+  padding: 10px 16px;
+  border: 0;
+  background: #111;
+  color: #fff;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.results-footer button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
